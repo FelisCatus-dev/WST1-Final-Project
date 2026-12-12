@@ -1,0 +1,585 @@
+/*
+style.css - the U.A. look (red / gold / navy comic style)
+Bootstrap does the layout, this file does the colors.
+Change the colors ONCE in the :root part below.
+
+Parts of this file:
+  1. Colors and basics
+  2. Navbar + ticker
+  3. Buttons
+  4. Front page hero
+  5. Titles + page header band
+  6. Cards (students / faculty / facilities)
+  7. Profile pages
+  8. Menu tiles (home + classes)
+  9. Courses section
+ 10. Forms + login
+ 11. Footer
+*/
+
+
+/* ---------- 1. COLORS AND BASICS ---------- */
+:root {
+    --ink:    #0a1030;   /* almost black blue (text, borders) */
+    --paper:  #eef3fb;   /* page background */
+    --navy:   #16215c;
+    --red:    #e63946;
+    --gold:   #ffc928;
+    --green:  #19b37a;
+    --blue:   #3aa0ff;
+    --pink:   #ff7eb6;
+    --orange: #ff6a1a;
+
+    --display: 'Anton', 'Impact', sans-serif;                 /* big titles */
+    --bs-body-font-family: 'Barlow Semi Condensed', system-ui, sans-serif;
+    --bs-body-bg: var(--paper);
+    --bs-body-color: var(--ink);
+}
+
+html { scroll-behavior: smooth; scroll-padding-top: 90px; }
+body { font-size: 1.1rem; }
+.py-6 { padding-block: 5.5rem; }
+:focus-visible { outline: 3px solid var(--gold); outline-offset: 3px; }
+
+/* Color helpers: put one of these on an element and --c becomes that color.
+   The cards, tiles and photo boxes all read --c. */
+.c-red    { --c: var(--red); }
+.c-gold   { --c: var(--gold); }
+.c-green  { --c: var(--green); }
+.c-blue   { --c: var(--blue); }
+.c-pink   { --c: var(--pink); }
+.c-orange { --c: var(--orange); }
+.c-navy   { --c: var(--navy); }
+
+
+/* ---------- 2. NAVBAR + TICKER ---------- */
+.ua-nav { background: var(--ink); border-bottom: 4px solid var(--gold); }
+.ua-nav .nav-link { color: #dfe6ff; font-weight: 600; }
+.ua-nav .nav-link:hover,
+.ua-nav .nav-link.active { color: var(--gold); }
+.navbar-toggler { border-color: #fff5; }
+.navbar-toggler-icon { filter: invert(1); }
+
+.ua-logo {
+    font-family: var(--display);
+    letter-spacing: .04em;
+    color: #fff;
+    font-size: 1.35rem;
+    display: inline-flex;
+    align-items: center;
+    gap: .6rem;
+}
+.ua-logo:hover { color: #fff; }
+.ua-mark {
+    background: var(--red);
+    color: #fff;
+    padding: .05em .35em;
+    transform: skew(-8deg);
+    display: inline-block;
+}
+.ua-mark i { font-style: normal; color: var(--gold); }
+
+/* the moving news bar (pure CSS animation, no JavaScript) */
+.ticker {
+    background: var(--gold);
+    color: var(--ink);
+    overflow: hidden;
+    white-space: nowrap;
+    font-weight: 700;
+    border-bottom: 3px solid var(--ink);
+}
+.ticker-track {
+    display: inline-flex;
+    gap: 3rem;
+    padding: .45rem 0;
+    animation: scroll 40s linear infinite;
+}
+.ticker span::before { content: "\2605"; margin-right: .8rem; color: var(--red); }
+@keyframes scroll { to { transform: translateX(-50%); } }
+
+
+/* ---------- 3. BUTTONS ---------- */
+.btn-ua {
+    background: var(--red);
+    color: #fff;
+    border: 3px solid var(--ink);
+    border-radius: 0;
+    font-family: var(--display);
+    letter-spacing: .05em;
+    box-shadow: 5px 5px 0 var(--ink);
+    transform: skew(-6deg);
+    transition: transform .12s, box-shadow .12s;
+}
+.btn-ua:hover,
+.btn-ua:focus {
+    background: var(--red);
+    color: #fff;
+    border-color: var(--ink);
+    transform: skew(-6deg) translate(2px, 2px);
+    box-shadow: 2px 2px 0 var(--ink);
+}
+.ua-nav .btn-ua { box-shadow: 3px 3px 0 var(--gold); border-color: var(--gold); }
+
+.btn-ua-ghost {
+    background: #fff;
+    color: var(--ink);
+    border: 3px solid var(--ink);
+    border-radius: 0;
+    font-family: var(--display);
+    letter-spacing: .05em;
+    transform: skew(-6deg);
+    box-shadow: 5px 5px 0 var(--gold);
+}
+.btn-ua-ghost:hover { background: var(--gold); color: var(--ink); border-color: var(--ink); }
+
+/* class filter buttons (these are normal links, see students.php) */
+.btn-filter {
+    border: 2px solid var(--ink);
+    border-radius: 0;
+    background: #fff;
+    color: var(--ink);
+    font-weight: 700;
+    padding: .25rem .8rem;
+}
+.btn-filter:hover,
+.btn-filter.active { background: var(--ink); color: #fff; }
+
+
+/* ---------- 4. FRONT PAGE HERO ---------- */
+.hero {
+    background: var(--navy);
+    color: #fff;
+    padding: 5rem 0 6.5rem;
+    position: relative;
+    overflow: hidden;
+    clip-path: polygon(0 0, 100% 0, 100% 90%, 0 100%);
+}
+/* the dots in the background */
+.hero-halftone {
+    position: absolute;
+    inset: 0;
+    background: radial-gradient(circle, #ffffff22 18%, transparent 20%) 0 0 / 16px 16px;
+    -webkit-mask-image: linear-gradient(115deg, #000 10%, transparent 70%);
+    mask-image: linear-gradient(115deg, #000 10%, transparent 70%);
+}
+.hero-title {
+    font-family: var(--display);
+    font-weight: 400;
+    text-transform: uppercase;
+    line-height: .88;
+    margin: 0 0 1.5rem;
+    font-size: clamp(4.5rem, 15vw, 11rem);
+}
+.hero-title span { display: block; transform: skew(-8deg); }
+.hero-title span:first-child { color: #fff; text-shadow: 6px 6px 0 var(--red); }
+.hero-title span:last-child {
+    color: var(--gold);
+    text-shadow: 6px 6px 0 var(--ink);
+    animation: slam .55s cubic-bezier(.2, 1.6, .4, 1) both;
+}
+.hero-title b { color: var(--red); font-weight: 400; }
+@keyframes slam {
+    from { transform: skew(-8deg) scale(1.6); opacity: 0; }
+    to   { transform: skew(-8deg) scale(1);   opacity: 1; }
+}
+.hero-lead { max-width: 34ch; font-size: 1.4rem; color: #d7e0ff; margin-bottom: 2rem; }
+
+/* the three comic panels on the right of the hero */
+.panel-stack { position: relative; height: 420px; }
+.panel {
+    position: absolute;
+    border: 5px solid #fff;
+    background: var(--ink);
+    display: grid;
+    place-items: center;
+    overflow: hidden;
+    box-shadow: 8px 8px 0 #0006;
+}
+.panel em {
+    font-family: var(--display);
+    font-style: normal;
+    text-transform: uppercase;
+    transform: rotate(-6deg);
+    color: var(--ink);
+    text-align: center;
+    line-height: 1;
+}
+/* the speed lines */
+.panel::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background: repeating-conic-gradient(from 0deg, #ffffff1f 0 6deg, transparent 6deg 12deg);
+}
+/* panel 1 shows U.S.J. */
+.p1 {
+    inset: 0 28% 42% 0;
+    background: var(--red) url('../images/facilities/usj.jpg') center / cover;
+    clip-path: polygon(0 0, 100% 0, 88% 100%, 0 100%);
+}
+
+/* panel 2 shows the school gate */
+.p2 {
+    inset: 12% 0 28% 46%;
+    background: var(--gold) url('../images/facilities/maingate.jpg') center / cover;
+    clip-path: polygon(12% 0, 100% 0, 100% 100%, 0 100%);
+    z-index: 2;
+}
+
+/* panel 3 shows the stadium */
+.p3 {
+    inset: 62% 12% 0 6%;
+    background: var(--green) url('../images/facilities/sports-festival-stadium.jpg') center 35% / cover;
+    z-index: 3;
+}
+
+/* no speed lines on the photo panels */
+.p1::before, .p2::before, .p3::before { display: none; }
+
+/* the yellow label on each photo */
+.p1 em, .p2 em, .p3 em {
+    position: absolute;
+    background: var(--gold);
+    border: 3px solid var(--ink);
+    padding: .05em .3em;
+    font-size: 2rem;
+    z-index: 1;
+}
+.p1 em { left: 5%;  top: 8%; }
+.p2 em { right: 6%; top: 8%; }
+.p3 em { left: 5%;  bottom: 12%; }
+
+@media (max-width: 991px) {
+    .panel-stack { height: 300px; }
+    .p1 em, .p2 em, .p3 em { font-size: 1.4rem; }
+}
+
+
+/* ---------- 5. TITLES + PAGE HEADER BAND ---------- */
+/* the black label with the gold shadow */
+.section-title {
+    font-family: var(--display);
+    font-weight: 400;
+    text-transform: uppercase;
+    font-size: clamp(2.2rem, 5vw, 3.6rem);
+    margin: 0;
+    display: inline-block;
+    padding: .05em .3em;
+    background: var(--ink);
+    color: #fff;
+    transform: skew(-6deg);
+    box-shadow: 6px 6px 0 var(--gold);
+}
+.section-title.small { font-size: 1.8rem; box-shadow: 4px 4px 0 var(--gold); }
+.lead-sm { margin-top: 1.8rem; max-width: 36ch; }
+
+/* the navy bar at the top of every wiki page */
+.page-band {
+    background: var(--navy);
+    color: #fff;
+    padding: 3rem 0 5rem;
+    position: relative;
+    overflow: hidden;
+    clip-path: polygon(0 0, 100% 0, 100% 86%, 0 100%);
+}
+.page-title {
+    font-family: var(--display);
+    font-weight: 400;
+    text-transform: uppercase;
+    line-height: .95;
+    margin: 0;
+    display: inline-block;
+    transform: skew(-8deg);
+    font-size: clamp(2.6rem, 8vw, 5rem);
+    color: var(--gold);
+    text-shadow: 5px 5px 0 var(--ink);
+}
+.page-sub { color: #d7e0ff; max-width: 60ch; margin: 1rem 0 0; font-size: 1.2rem; }
+.page-band .breadcrumb { --bs-breadcrumb-divider-color: #9fb0ff; --bs-breadcrumb-item-active-color: #fff; margin-bottom: .8rem; }
+.page-band .breadcrumb a { color: var(--gold); }
+
+.page-body { padding: 1.5rem 0 4.5rem; }
+
+/* small gold label, like "Hero Course" or "Training Facility" */
+.tag {
+    display: inline-block;
+    background: var(--gold);
+    color: var(--ink);
+    border: 2px solid var(--ink);
+    font-weight: 700;
+    text-transform: uppercase;
+    font-size: .85rem;
+    letter-spacing: .04em;
+    padding: .05rem .6rem;
+    transform: skew(-8deg);
+}
+
+
+/* ---------- 6. CARDS (students / faculty / facilities) ---------- */
+/* Every card gets its own color. The row has class "card-grid" and
+   the columns inside take turns: red, gold, green, blue, pink, orange. */
+.card-grid > div:nth-child(6n+1) { --c: var(--red); }
+.card-grid > div:nth-child(6n+2) { --c: var(--gold); }
+.card-grid > div:nth-child(6n+3) { --c: var(--green); }
+.card-grid > div:nth-child(6n+4) { --c: var(--blue); }
+.card-grid > div:nth-child(6n+5) { --c: var(--pink); }
+.card-grid > div:nth-child(6n+6) { --c: var(--orange); }
+
+.person-card,
+.facility-card {
+    display: flex;
+    flex-direction: column;
+    height: 100%;
+    background: #fff;
+    border: 4px solid var(--ink);
+    box-shadow: 7px 7px 0 var(--c, var(--red));
+    color: var(--ink);
+    text-decoration: none;
+    transition: transform .12s, box-shadow .12s;
+}
+.person-card:hover,
+.facility-card:hover {
+    color: var(--ink);
+    transform: translate(4px, 4px);
+    box-shadow: 3px 3px 0 var(--c, var(--red));
+}
+
+/* the colored picture area. The characters are cut-out images,
+   so the color shows behind them. object-position: top shows the
+   upper half of the full body picture. */
+.person-photo {
+    position: relative;
+    height: 270px;
+    background: var(--c, var(--red));
+    border-bottom: 4px solid var(--ink);
+    overflow: hidden;
+}
+.person-photo::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background: radial-gradient(circle, #ffffff40 18%, transparent 20%) 0 0 / 14px 14px;
+}
+.person-photo img {
+    position: relative;
+    display: block;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    object-position: top center;
+}
+
+.person-info { padding: .9rem 1rem 1.1rem; flex-grow: 1; }
+.person-info h3 {
+    font-family: var(--display);
+    font-weight: 400;
+    text-transform: uppercase;
+    font-size: 1.55rem;
+    line-height: 1.05;
+    margin: 0 0 .3rem;
+}
+.person-info p { margin: 0; font-size: .95rem; color: #4a557d; }
+.person-info p.person-quirk {
+    margin-top: .7rem;
+    border-left: 5px solid var(--c, var(--red));
+    padding-left: .6rem;
+    color: var(--ink);
+}
+
+@media (max-width: 575px) {
+    .person-photo { height: 200px; }
+    .person-info h3 { font-size: 1.25rem; }
+}
+
+/* facility cards use a wide picture */
+.facility-photo {
+    display: block;
+    width: 100%;
+    aspect-ratio: 16 / 9;
+    object-fit: cover;
+    border-bottom: 4px solid var(--ink);
+    background: #dfe5ee;
+}
+.facility-info { padding: 1rem 1.2rem 1.3rem; }
+.facility-info h3 {
+    font-family: var(--display);
+    font-weight: 400;
+    text-transform: uppercase;
+    font-size: 1.7rem;
+    line-height: 1.05;
+    margin: 0 0 .6rem;
+}
+
+
+/* ---------- 7. PROFILE PAGES ---------- */
+.profile-photo-box {
+    position: relative;
+    height: 100%;
+    min-height: 400px;
+    background: var(--c, var(--red));
+    border: 4px solid var(--ink);
+    box-shadow: 8px 8px 0 var(--ink);
+    display: flex;
+    align-items: flex-end;
+    justify-content: center;
+    overflow: hidden;
+}
+.profile-photo-box::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background: radial-gradient(circle, #ffffff40 18%, transparent 20%) 0 0 / 16px 16px;
+}
+.profile-photo-box img {
+    position: relative;
+    max-width: 100%;
+    max-height: 460px;
+    object-fit: contain;
+}
+
+.profile-panel {
+    background: #fff;
+    border: 4px solid var(--ink);
+    box-shadow: 8px 8px 0 var(--gold);
+    padding: 2rem;
+    height: 100%;
+}
+
+.quirk-box {
+    border-left: 6px solid var(--c, var(--red));
+    background: #f4f7ff;
+    padding: .8rem 1rem;
+    margin-bottom: 1.4rem;
+}
+.quirk-box strong { font-family: var(--display); font-weight: 400; font-size: 1.5rem; text-transform: uppercase; }
+
+/* the Birthday / Height / Class list */
+.info-list { display: grid; grid-template-columns: max-content 1fr; gap: .6rem 1.5rem; margin: 0 0 1.5rem; }
+.info-list dt { font-weight: 700; text-transform: uppercase; font-size: .9rem; letter-spacing: .05em; color: var(--red); padding-top: .15rem; }
+.info-list dd { margin: 0; }
+
+
+/* ---------- 8. MENU TILES (home page + classes page) ---------- */
+.menu-tile {
+    display: block;
+    min-height: 190px;
+    padding: 2rem 2rem 1.6rem;
+    background: var(--c, var(--navy));
+    color: #fff;
+    border: 4px solid var(--ink);
+    box-shadow: 8px 8px 0 var(--ink);
+    text-decoration: none;
+    transition: transform .12s, box-shadow .12s;
+}
+.menu-tile:hover { color: #fff; transform: translate(4px, 4px); box-shadow: 4px 4px 0 var(--ink); }
+.menu-tile.c-gold,
+.menu-tile.c-gold:hover { color: var(--ink); }
+.tile-title {
+    font-family: var(--display);
+    text-transform: uppercase;
+    font-size: 2.6rem;
+    line-height: 1;
+    display: inline-block;
+    transform: skew(-6deg);
+    margin-bottom: .6rem;
+}
+.tile-text { display: block; font-size: 1.15rem; }
+.tile-number { font-family: var(--display); font-size: 1.1rem; letter-spacing: .06em; opacity: .85; }
+
+
+/* ---------- 9. COURSES SECTION (front page) ---------- */
+.program {
+    background: var(--ink);
+    color: #fff;
+    clip-path: polygon(0 4%, 100% 0, 100% 96%, 0 100%);
+    padding-block: 8rem;
+}
+.course { padding: 2.4rem 2.2rem; min-height: 250px; }
+.course h3 { font-family: var(--display); font-weight: 400; text-transform: uppercase; font-size: 2rem; }
+.course p { max-width: 28ch; margin: 0; }
+.c-hero    { background: var(--red); }
+.c-general { background: var(--navy); }
+.c-support { background: var(--gold); color: var(--ink); }
+.c-manage  { background: var(--green); }
+@media (min-width: 768px) {
+    .course:nth-child(1) { clip-path: polygon(0 0, 100% 0, 92% 100%, 0 100%); }
+    .course:nth-child(2),
+    .course:nth-child(3) { clip-path: polygon(8% 0, 100% 0, 92% 100%, 0 100%); margin-inline: -2%; z-index: 1; }
+    .course:nth-child(4) { clip-path: polygon(8% 0, 100% 0, 100% 100%, 0 100%); }
+}
+
+
+/* ---------- 10. FORMS + LOGIN ---------- */
+
+/* the students running next to the apply form */
+.apply-art {
+    width: 100%;
+    max-width: 480px;
+    margin-top: 10rem;
+    filter: drop-shadow(4px 4px 0 var(--gold));
+    transform: scaleX(-1);
+}
+
+.ua-form {
+    background: #fff;
+    border: 4px solid var(--ink);
+    padding: 2rem;
+    box-shadow: 8px 8px 0 var(--gold);
+}
+.form-heading {
+    font-family: var(--display);
+    font-weight: 400;
+    text-transform: uppercase;
+    font-size: 1.5rem;
+    border-bottom: 3px solid var(--ink);
+    padding-bottom: .2rem;
+    margin: 0 0 1rem;
+}
+.form-label { font-weight: 700; }
+.form-control,
+.form-select { border: 2px solid var(--ink); border-radius: 0; }
+.form-control:focus,
+.form-select:focus { box-shadow: 0 0 0 .25rem #ffc92899; border-color: var(--ink); }
+.form-check-input { border: 2px solid var(--ink); }
+.form-check-input:checked { background-color: var(--red); border-color: var(--ink); }
+.form-check-input:focus { box-shadow: 0 0 0 .25rem #ffc92899; border-color: var(--ink); }
+.ua-alert { border: 3px solid var(--ink); border-radius: 0; }
+
+/* the dark background behind the login + "application accepted" card */
+.login-section {
+    background: var(--navy);
+    position: relative;
+    overflow: hidden;
+    padding: 4rem 0 5rem;
+}
+.login-section .hero-halftone { z-index: 0; }
+.login-section .container { position: relative; z-index: 1; }
+.login-title { font-family: var(--display); font-weight: 400; text-transform: uppercase; font-size: 2.4rem; margin: 0 0 1rem; }
+
+/* red "ACCEPTED" stamp */
+.stamp {
+    display: inline-block;
+    border: 4px solid var(--red);
+    color: var(--red);
+    font-family: var(--display);
+    text-transform: uppercase;
+    font-size: 2.2rem;
+    padding: .05em .5em;
+    transform: rotate(-6deg);
+    margin-bottom: 1rem;
+}
+
+
+/* ---------- 11. FOOTER ---------- */
+.ua-footer { background: var(--ink); color: #aab6e6; padding: 2rem 0; border-top: 4px solid var(--red); }
+.ua-footer a { color: var(--gold); }
+.ua-footer a:hover { color: #fff; }
+
+
+/* people who turn off animations in their device settings */
+@media (prefers-reduced-motion: reduce) {
+    html { scroll-behavior: auto; }
+    .ticker-track { animation: none; }
+    .hero-title span:last-child { animation: none; }
+    .btn-ua, .person-card, .facility-card, .menu-tile { transition: none; }
+}
